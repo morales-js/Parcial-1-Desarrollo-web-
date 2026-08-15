@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoEduca | Catálogo de Videos Educativos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- ============ CABECERA ============ -->
+<header class="cabecera">
+    <div class="logo" onclick="cargarVideos()">
+        <span class="logo-icono">▶</span>
+        <span>Video<span class="logo-acento">Educa</span></span>
+    </div>
+
+    <div class="buscador">
+        <input id="busqueda" type="text" placeholder="Buscar videos por título..."
+               oninput="buscarVideos()">
+    </div>
+
+    <div class="zona-usuario" id="zonaUsuario">
+        <!-- Se pinta con JS según sesión -->
+    </div>
+</header>
+
+<!-- ============ FILTRO POR CATEGORÍA ============ -->
+<section class="filtros" id="filtrosCategorias">
+    <!-- Chips generados con JS -->
+</section>
+
+<!-- ============ GALERÍA DE VIDEOS ============ -->
+<main class="galeria">
+    <div id="grillaVideos" class="grilla"></div>
+    <div id="estadoVacio" class="estado-vacio hidden">
+        <p>No se encontraron videos con esos criterios.</p>
+    </div>
+</main>
+
+<!-- ============ MODAL DE AUTENTICACIÓN ============ -->
+<div id="modalAuth" class="modal hidden">
+    <div class="modal-contenido modal-auth">
+        <button class="modal-cerrar" onclick="cerrarAuth()">&times;</button>
+
+        <div class="auth-tabs">
+            <button id="tabLogin" class="auth-tab activo" onclick="cambiarTabAuth('login')">Iniciar sesión</button>
+            <button id="tabRegistro" class="auth-tab" onclick="cambiarTabAuth('registro')">Registrarse</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form id="formLogin" class="auth-form" onsubmit="iniciarSesion(event)">
+            <h2>Bienvenido de nuevo</h2>
+            <p class="auth-sub">Ingresa con tu carné o correo.</p>
+
+            <label for="loginUsuario">Usuario (carné o correo)</label>
+            <input id="loginUsuario" type="text" placeholder="1890-20-11489" required>
+
+            <label for="loginPassword">PIN</label>
+            <input id="loginPassword" type="password" placeholder="Solo números" required>
+
+            <div id="mensajeLogin" class="mensaje"></div>
+
+            <button type="submit" class="btn-principal">Ingresar</button>
+        </form>
+
+        <!-- REGISTRO -->
+        <form id="formRegistro" class="auth-form hidden" onsubmit="registrarEstudiante(event)">
+            <h2>Crear cuenta de estudiante</h2>
+            <p class="auth-sub">El PIN solo puede contener números.</p>
+
+            <label for="regCarne">Carné</label>
+            <input id="regCarne" type="text" placeholder="0000-00-00000" maxlength="13">
+
+            <label for="regNombre">Nombre completo</label>
+            <input id="regNombre" type="text" placeholder="JUAN PEREZ">
+
+            <label for="regCorreo">Correo electrónico</label>
+            <input id="regCorreo" type="text" placeholder="juan.perez@correo.com">
+
+            <label for="regPassword">PIN</label>
+            <input id="regPassword" type="password" placeholder="Solo números">
+
+            <div id="mensajeRegistro" class="mensaje"></div>
+
+            <button type="submit" class="btn-principal">Registrarme</button>
+        </form>
+    </div>
+</div>
+
+<!-- ============ MODAL REPRODUCTOR ============ -->
+<div id="modalVideo" class="modal hidden">
+    <div class="modal-contenido modal-video">
+        <button class="modal-cerrar" onclick="cerrarVideo()">&times;</button>
+
+        <div id="detalleVideo"><!-- Se pinta con JS --></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
